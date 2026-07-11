@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="../DemoEcommerce.SharedLibrarySolutions/Ecommerce.SharedLibrary/Ecommerce.SharedLibrary.csproj" />
   <Project Path="ApiGateway.Presentation/ApiGateway.Presentation.csproj" />
 </Solution>

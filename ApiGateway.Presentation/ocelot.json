@@ -2,7 +2,7 @@
   "Routes": [
     //jwt authentication
     {
-      "DownstreamPathTemplate": "/api/authentication/{everything}",
+      "DownstreamPathTemplate": "/api/auth/{everything}",
       "DownstreamScheme": "http",
       "DownstreamHostAndPorts": [
         {
@@ -10,20 +10,20 @@
           "Port": 5000
         }
       ],
-      "UpstreamPathTemplate": "/api/authentication/{everything}",
+      "UpstreamPathTemplate": "/api/auth/{everything}",
       "UpstreamHttpMethod": [ "GET", "POST" ],
       "RateLimitOptions": {
         "ClientWhitelist": [],
         "EnableRateLimiting": true,
         "Period": "60s",
-        "Limit": 1,
+        "Limit": 5,
         "PeriodTimespan": 10
       }
     },
     //product api
     //Get methond
     {
-      "DownstreamPathTemplate": "/api/products",
+      "DownstreamPathTemplate": "/api/products/{everything}",
       "DownstreamScheme": "http",
       "DownstreamHostAndPorts": [
         {
@@ -37,25 +37,9 @@
         "TtlSeconds": 60,
         "Region": "default",
         "Header": "eCommerce-Caching-Control"
-      }
-    },
-
-    //get product by id
-    {
-      "DownstreamPathTemplate": "/api/products/{id}",
-      "DownstreamScheme": "http",
-      "DownstreamHostAndPorts": [
-        {
-          "Host": "localhost",
-          "Port": 5001
-        }
-      ],
-      "UpstreamPathTemplate": "/api/products/{id}",
-      "UpstreamHttpMethod": [ "GET" ],
-      "FileCacheOptions": {
-        "TtlSeconds": 60,
-        "Region": "default",
-        "Header": "eCommerce-Caching-Control"
+      },
+      "RateLimitOptions": {
+        "EnableRateLimiting": false
       }
     },
 
@@ -96,10 +80,12 @@
 
   ],
   "GlobalConfiguration": {
-    "BaseUrl": "https://localhos:5003",
+    "BaseUrl": "https://localhost:5003",
     "RateLimitOptions": {
-      "QuotaExceedingMessage" :  "Too many requests, chill na",
+      "ClientIdHeader": "ClientId",
+      "DisableRateLimitHeaders": false,
+      "QuotaExceedingMessage": "Too many requests, chill na",
+      "HttpStatusCode": 429
     }
   }
-
 }

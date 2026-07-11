@@ -4,11 +4,16 @@
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>e62e1234-fbed-4ca6-baff-89e36d99d9ba</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>
     <PackageReference Include="Ocelot" Version="24.1.0" />
     <PackageReference Include="Ocelot.Cache.CacheManager" Version="24.1.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\DemoEcommerce.SharedLibrarySolutions\Ecommerce.SharedLibrary\Ecommerce.SharedLibrary.csproj" />
   </ItemGroup>
 
 </Project>

@@ -7,6 +7,7 @@ using Ocelot.Middleware;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Configuration.AddJsonFile("ocelot.json", optional: false, reloadOnChange: true);
+Console.WriteLine(builder.Configuration.GetSection("Routes").GetChildren().Count() + " routes loaded");
 
 builder.Services.AddOcelot().AddCacheManager(manager => manager.WithDictionaryHandle());
 builder.Services.AddJwtAuthenticationScheme(builder.Configuration);
@@ -22,10 +23,15 @@ builder.Services.AddCors( options =>
 
 
 var app = builder.Build();
+
+app.UseRouting();
+
 app.UseCors();
 app.UseMiddleware<AttachSignatureToRequest>();
-app.UseOcelot().Wait();
 app.UseHttpsRedirection();
+
+await app.UseOcelot();
+
 
 app.Run();
 
