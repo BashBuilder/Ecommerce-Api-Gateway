@@ -28,10 +28,15 @@ app.UseRouting();
 
 app.UseCors();
 app.UseMiddleware<AttachSignatureToRequest>();
+app.UseMiddleware<AttachClientIdFromIp>();
 app.UseHttpsRedirection();
 
+app.UseEndpoints(endpoints =>
+{
+    endpoints.MapGet("/health", () => "Server is healthy");
+    endpoints.MapGet("/", () => "Home server reached is healthy");
+});
+
 await app.UseOcelot();
-
-
 app.Run();
 
